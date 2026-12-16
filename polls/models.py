@@ -20,4 +20,4 @@ class Review(models.Model):
     completed = models.BooleanField(default=False)
     topic = models.ForeignKey(Topic, on_delete=models.CASCADE)
     
-    user = models.ForeignKey(User)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
