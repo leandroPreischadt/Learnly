@@ -1,13 +1,11 @@
 from django.db import models
+from django.conf import settings
 
-class User(models.Model):
-    name = models.CharField(max_length=100)
-    surname = models.CharField(max_length=100, blank=True, null="")
-    password = models.IntegerField()
 
 class Subject(models.Model):
     name = models.CharField(max_length=100)
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+
 
 class Topic(models.Model):
     name = models.CharField(max_length=100)
@@ -19,5 +17,3 @@ class Review(models.Model):
     next_review = models.DateTimeField()
     completed = models.BooleanField(default=False)
     topic = models.ForeignKey(Topic, on_delete=models.CASCADE)
-    
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
