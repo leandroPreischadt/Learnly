@@ -1,5 +1,13 @@
+from pyexpat import model
+
 from django.db import models
 
+
+
+class User(models.Model):
+    name = models.CharField(max_length=100)
+    surname = models.CharField(max_length=100, blank=True, null="")
+    password = models.IntegerField()
 
 class Subject(models.Model):
     name = models.CharField(max_length=100)
