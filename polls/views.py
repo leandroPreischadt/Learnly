@@ -1,11 +1,17 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from django.contrib.auth.models import User
 
 
 def home(request):
     return HttpResponse("This is the home page!")
-    #criar sistemas de escolha para criar assunto, tópicos, proxima revisão e etc
-    
+
+    # 1 - criar tela de login e cadastro
+    # 2 - criar tela para escolher opção de criar tópico, próxima revisão e etc
+
+
+def create_user(request):pass
+
 def crate_subject(request):
     return HttpResponse("Aqui você irá criar seu subject")
 
@@ -17,4 +23,5 @@ def show_topics(request): pass
 
 def show_subject(request): pass
 
-def make_next_review(request): pass
+def scheduler_next_review(request): pass
+

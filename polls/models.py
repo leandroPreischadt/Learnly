@@ -14,33 +14,32 @@ class Topic(models.Model):
 class Review(models.Model):
     last_review = models.DateField(blank=True, null=True)
     next_review = models.DateField(blank=True, null=True)
-    completed = models.BooleanField(default=False)
+    last_review_completed = models.BooleanField(default=False)
     topic = models.ForeignKey(Topic, on_delete=models.CASCADE)
     
     def make_next_review(self, score): 
     
-        if self.completed == True:
+        if self.last_review_completed == True:
             
-            today = date.today()
-            self.next_review = today
-            days = 0
+            self.next_review = date.today()
+            numbers_of_nextdays = 0
         
             match score:
                 case 1:
-                    days +=1
-                    self.next_review = today + timedelta(days=days)
+                    numbers_of_nextdays +=1
+                    self.next_review += timedelta(days=numbers_of_nextdays)
                 case 2:
-                    days += 2
-                    self.next_review = today + timedelta(days=days)
+                    numbers_of_nextdays += 2
+                    self.next_review += timedelta(days=numbers_of_nextdays)
                 case 3: 
-                    days += 4
-                    self.next_review = today + timedelta(days=days)
+                    numbers_of_nextdays += 4
+                    self.next_review += timedelta(days=numbers_of_nextdays)
                 case 4:
-                    days += 5
-                    self.next_review = today + timedelta(days=days)
+                    numbers_of_nextdays += 5
+                    self.next_review += timedelta(days=numbers_of_nextdays)
                 case 5:
-                    days += 7
-                    self.next_review = today + timedelta(days=days)
+                    numbers_of_nextdays += 7
+                    self.next_review += timedelta(days=numbers_of_nextdays)
         
     
     #criar lógica de próxima revisão
