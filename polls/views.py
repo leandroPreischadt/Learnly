@@ -16,3 +16,5 @@ def show_review(reequest): pass
 def show_topics(request): pass
 
 def show_subject(request): pass
+
+def make_next_review(request): pass
