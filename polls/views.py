@@ -1,10 +1,8 @@
-from email.policy import HTTP
-
 from django.http import HttpResponse
 from django.contrib.auth.models import User
-from urllib3 import HTTPResponse
 from .models import Subject
 from django.shortcuts import render, redirect
+from django.contrib.auth import login, authenticate
 
 def home(request): 
     return HttpResponse("Home page")
@@ -12,20 +10,36 @@ def home(request):
 def register(request):
     
     if request.method == "POST":
+        
         username = request.POST.get("username")
         email = request.POST.get("email")
         password = request.POST.get("password")
         
-        User.objects.create_user(
-            username=username,
-            email=email,
-            password=password
-    )
-        return redirect("home")
-    
+        if  not User.objects.filter(username=username).exists():
+            
+            User.objects.create_user(
+                username=username,
+                email=email,
+                password=password
+        )
+            return redirect("home")
     return render(request, "register/register.html")
 
-
+def user_login(request):
+    
+    if request.method == "POST":
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+        
+        user = authenticate(username=username, password=password)
+        
+        if user is not None:
+            login(request,user)
+            return redirect("home")
+    
+    return render(request, "login/user_login.html")
+    
+        
 def crate_subject(request):
     return HttpResponse("Aqui você irá criar seu subject")
 
