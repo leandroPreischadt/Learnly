@@ -6,6 +6,8 @@ from urllib3 import HTTPResponse
 from .models import Subject
 from django.shortcuts import render, redirect
 
+def home(request): 
+    return HttpResponse("Home page")
 
 def register(request):
     
@@ -19,16 +21,10 @@ def register(request):
             email=email,
             password=password
     )
-        
         return redirect("home")
     
     return render(request, "register/register.html")
 
-def home(request): 
-    return HttpResponse("Home page")
-    
-    
-def create_user(request):pass
 
 def crate_subject(request):
     return HttpResponse("Aqui você irá criar seu subject")
