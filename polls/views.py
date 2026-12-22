@@ -1,14 +1,33 @@
+from email.policy import HTTP
+
 from django.http import HttpResponse
 from django.contrib.auth.models import User
+from urllib3 import HTTPResponse
 from .models import Subject
+from django.shortcuts import render, redirect
 
 
-def home(request):
-    return HttpResponse("This is the home page!")
+def register(request):
+    
+    if request.method == "POST":
+        username = request.POST.get("username")
+        email = request.POST.get("email")
+        password = request.POST.get("password")
+        
+        user = User.objects.create_user(
+        username=username,
+        email=email,
+        password=password
+    )
+        
+        return redirect("home")
+    
+    return render(request, "register/register.html")
 
-    # 1 - criar tela de login e cadastro
-    # 2 - criar tela para escolher opção de criar tópico, próxima revisão e etc
-
+def home(request): 
+    return HttpResponse("Home page")
+    
+    
 def create_user(request):pass
 
 def crate_subject(request):
