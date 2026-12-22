@@ -14,10 +14,10 @@ def register(request):
         email = request.POST.get("email")
         password = request.POST.get("password")
         
-        user = User.objects.create_user(
-        username=username,
-        email=email,
-        password=password
+        User.objects.create_user(
+            username=username,
+            email=email,
+            password=password
     )
         
         return redirect("home")
