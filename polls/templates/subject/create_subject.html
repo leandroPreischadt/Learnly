@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+    <meta charset="UTF-8">
+
+    <head>Nomear Matéria</hea
+
+    <body>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Nome da matéria:</label>
+            <input type="text", name="name", required>
+
+            <button type="submit">Criar</button>
+
+        </form>
+
+    </body>
+
+</html>

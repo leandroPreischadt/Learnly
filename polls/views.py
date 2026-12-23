@@ -1,8 +1,9 @@
-from django.http import HttpResponse
+from django.http import HttpResponse, Http404
 from django.contrib.auth.models import User
 from .models import Subject
 from django.shortcuts import render, redirect
 from django.contrib.auth import login, authenticate
+from django.core.exceptions import ValidationError
 
 def home(request): 
     return HttpResponse("Home page")
@@ -38,10 +39,25 @@ def user_login(request):
             return redirect("home")
     
     return render(request, "login/user_login.html")
-    
+        
         
 def crate_subject(request):
-    return HttpResponse("Aqui você irá criar seu subject")
+    
+    if request.method == "POST":
+        
+        user = request.user
+        name = request.POST.get("name")
+
+        if Subject.objects.filter(name=name):
+            raise ValidationError("This objects already exist")
+        
+        subject = Subject(name=name, user=user)
+        subject.save()
+        
+        return redirect("home")
+    
+    return render(request, "subject/create_subject.html")
+    
 
 def create_topic(request): pass
 
