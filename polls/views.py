@@ -48,7 +48,7 @@ def crate_subject(request):
         user = request.user
         name = request.POST.get("name")
 
-        if Subject.objects.filter(name=name):
+        if Subject.objects.filter(name=name).exists():
             raise ValidationError("This objects already exist")
         
         subject = Subject(name=name, user=user)
